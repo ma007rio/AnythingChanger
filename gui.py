@@ -1,13 +1,5 @@
 #!/usr/bin/env python3
-"""Wii setting.txt editor (cross-platform, Tkinter)
 
-Features:
-- Open an encrypted `setting.txt` and preview its decrypted contents
-- Edit `AREA`, `VIDEO`, and `GAME` values and save (re-encrypt)
-- Save to original `setting.txt` or `Save As...`
-
-No external dependencies; runs on Windows, macOS, Linux with Python 3.
-"""
 import os
 import re
 import tkinter as tk
@@ -30,7 +22,6 @@ def decrypt_bytes(data: bytes) -> bytes:
 
 
 def encrypt_bytes(data: bytes) -> bytes:
-    # symmetric
     return bytes(xor_transform(bytearray(data)))
 
 
@@ -47,7 +38,6 @@ def replace_setting_values(text: str, new_vals: dict) -> str:
         k = m.group(1)
         return f"{k}={new_vals.get(k, m.group(2))}"
 
-    # Replace AREA, VIDEO, GAME lines if present
     for k in ("AREA", "VIDEO", "GAME"):
         text = re.sub(rf"^{k}=.*$", f"{k}={new_vals.get(k,'')}", text, flags=re.MULTILINE)
     return text
@@ -56,7 +46,7 @@ def replace_setting_values(text: str, new_vals: dict) -> str:
 class App:
     def __init__(self, root):
         self.root = root
-        root.title("Wii setting.txt Editor")
+        root.title("AnythingChanger (by plusplus96)")
 
         frm = ttk.Frame(root, padding=10)
         frm.pack(fill=tk.BOTH, expand=True)
@@ -107,7 +97,6 @@ class App:
             return
 
         dec = decrypt_bytes(data)
-        # Decode with latin-1 to preserve raw bytes
         dec_text = dec.decode('latin-1', errors='replace')
         preview = dec_text[:1024]
         self.text.delete('1.0', tk.END)
@@ -133,7 +122,6 @@ class App:
             dec = decrypt_bytes(self.orig_data)
             dec_text = dec.decode('latin-1', errors='replace')
             new_text = replace_setting_values(dec_text, self._gather_new_vals())
-            # Rebuild bytes preserving length: encode latin-1
             new_bytes = new_text.encode('latin-1') + dec[len(new_text.encode('latin-1')):]
             enc = encrypt_bytes(new_bytes)
             with open(self.filepath, 'wb') as f:
