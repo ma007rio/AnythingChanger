@@ -1,7 +1,7 @@
-Wii setting.txt Editor (cross-platform)
+AnythingChanger (by plusplus96)
 =====================================
 
-A small Tkinter GUI to preview the decrypted `setting.txt` (Wii) and edit `AREA`, `VIDEO`, and `GAME` values.
+A small Tkinter GUI letting you edit `setting.txt`'s values directly (without manual decryption)
 
 Requirements
 - Python 3 (no external packages required)
@@ -13,8 +13,8 @@ Usage
   python3 gui.py
   ```
 
-- Click `Open setting.txt` and choose your encrypted `setting.txt` file.
-- Edit `AREA`, `VIDEO`, `GAME` fields and click `Save` to overwrite the opened file (it will be re-encrypted).
+- Click `Open setting.txt` and choose the `setting.txt` file.
+- Edit the fields and click `Save` to overwrite the opened file (it will be re-encrypted).
 - Use `Save As...` to write to a different file.
 
 Notes
